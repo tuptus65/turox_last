@@ -135,7 +135,6 @@ GEM
       railties (>= 6.1.0)
     faker (3.8.0)
       i18n (>= 1.8.11, < 2)
-    ffi (1.17.4)
     friendly_id (5.7.0)
       activerecord (>= 4.0.0)
     fugit (1.14.0)
@@ -149,9 +148,7 @@ GEM
     i18n-js (4.2.4)
       glob (>= 0.4.0)
       i18n
-    image_processing (1.14.0)
-      mini_magick (>= 4.9.5, < 6)
-      ruby-vips (>= 2.0.17, < 3)
+    image_processing (2.3.3)
     inertia_rails (3.24.0)
       railties (>= 6)
     io-console (0.9.6)
@@ -196,9 +193,8 @@ GEM
       net-smtp
     marcel (1.2.1)
     matrix (0.4.3)
-    mini_magick (5.4.2)
-      logger
     mini_mime (1.1.5)
+    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -221,6 +217,9 @@ GEM
       logger
       openssl (>= 3.2.0)
     nio4r (2.8.1)
+    nokogiri (1.20.0)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
     nokogiri (1.20.0-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.20.0-aarch64-linux-musl)
@@ -374,9 +373,6 @@ GEM
       rubocop-performance (>= 1.24)
       rubocop-rails (>= 2.30)
     ruby-progressbar (1.13.0)
-    ruby-vips (2.3.0)
-      ffi (~> 1.12)
-      logger
     rubyzip (3.10.1)
     securerandom (0.4.1)
     selenium-webdriver (4.55.0)
@@ -472,7 +468,7 @@ DEPENDENCIES
   faker
   friendly_id
   i18n-js
-  image_processing (~> 1.2)
+  image_processing (~> 2.3)
   inertia_rails (~> 3.15)
   jbuilder
   js-routes
