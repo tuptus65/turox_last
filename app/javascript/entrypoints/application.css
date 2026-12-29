@@ -1,1 +1,73 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+@plugin '@tailwindcss/forms';
+
+.ProseMirror,
+.ProseMirror-focused {
+    outline: none !important;
+}
+
+.prose ul, .prose ol {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    padding-left: 1.5em;
+}
+
+.prose li {
+    margin-top: 0.1em;
+    margin-bottom: 0.1em;
+}
+
+.prose li p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.prose p {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+@utility header {
+    background: transparent url("../assets/top-bg.jpg") no-repeat center bottom;
+    height: 280px;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+@utility top {
+    position: absolute;
+    top: 240px;
+}
+
+@theme {
+    --animate-bounce-in: bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --color-primary-50: #f0fdf4;
+    --color-primary-100: #dcfce7;
+    --color-primary-200: #bbf7d0;
+    --color-primary-300: #86efac;
+    --color-primary-400: #4ade80;
+    --color-primary-500: #22c55e;
+    --color-primary-600: #16a34a;
+    --color-primary-700: #15803d;
+    --color-primary-800: #166534;
+    --color-primary-900: #14532d;
+    --color-primary-950: #052e16;
+}
+
+@keyframes bounce-in {
+    0% {
+        transform: translateY(100%) scale(0.9);
+        opacity: 0;
+    }
+    60% {
+        transform: translateY(-8px) scale(1.02);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}

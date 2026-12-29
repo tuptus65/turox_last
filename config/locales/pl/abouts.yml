@@ -1,0 +1,13 @@
+pl:
+  activerecord:
+    models:
+      about: "O mnie"
+    attributes:
+      about:
+        title: "Tytuł"
+        content: "Zawartość"
+  about:
+    flash:
+      update: "Zaktualizowano"
+    edit:
+      heading: "Edycja"

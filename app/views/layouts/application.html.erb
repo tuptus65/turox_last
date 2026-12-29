@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <%= inertia_meta_tags(default_title: content_for(:title) || "Turox") %>
+    <title data-inertia><%= content_for(:title) || "Turox" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Turox">
@@ -18,12 +18,14 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%#= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
-    <%= vite_client_tag %>
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%#= stylesheet_link_tag :app %>
+    <%= vite_stylesheet_tag "application" %>
     <%= vite_react_refresh_tag %>
+    <%= vite_client_tag %>
     <%= vite_javascript_tag "inertia.jsx" %>
-    <%#= inertia_ssr_head %>
-    <%#= vite_javascript_tag 'application.jsx' %>
+    <%= inertia_ssr_head %>
+    <%= vite_javascript_tag 'application' %>
     <!--
       If using a TypeScript entrypoint file:
         vite_typescript_tag 'application'

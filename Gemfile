@@ -58,3 +58,12 @@ end
 
 gem "vite_rails", "~> 3.11"
 gem "inertia_rails", "~> 3.24"
+
+gem "role_model"
+gem "pundit"
+
+gem "rails-i18n"
+gem "i18n-js"
+
+gem "pagy", "~> 9.0"
+gem "js-routes", "~> 2.4"

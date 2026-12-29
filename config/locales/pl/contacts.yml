@@ -1,0 +1,14 @@
+pl:
+  contacts:
+    created: "Dziękujemy za wiadomość — odezwiemy się wkrótce."
+    destroyed: "Zgłoszenie usunięte."
+    rate_limited: "Zbyt wiele zgłoszeń z tego adresu. Spróbuj ponownie później."
+    new:
+      name: "Imię i nazwisko"
+      email: "E-mail"
+      message: "Wiadomość"
+      title: "Kontakt"
+      heading: "Skontaktuj się z nami"
+      honeypot_label: "Zostaw to pole puste"
+      submit: "Wyślij"
+      submitting: "Wysyłanie…"

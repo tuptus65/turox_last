@@ -1,0 +1,21 @@
+pl:
+  activerecord:
+    models:
+      Project: "Portfolio"
+    attributes:
+      project:
+        title: "Tytuł"
+        content: "Zawartość"
+        url: "Link"
+        image: "Załącznik"
+  projects:
+    flash:
+      create: "Utworzono"
+      update: "Zaktualizowano"
+    index:
+      heading: "Portfolio"
+      new_project: "Nowy projekt"
+    new:
+      heading: "Nowy projekt"
+    edit:
+      heading: "Edycja"

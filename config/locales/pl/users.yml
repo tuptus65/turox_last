@@ -1,0 +1,46 @@
+pl:
+  activerecord:
+    models:
+      user: "Użytkownik"
+    attributes:
+      user:
+        login: "Login"
+        email: "E-mail"
+        roles: "Uprawnienia"
+        roles_mask: "Uprawnienia"
+        password: "Hasło"
+        password_confirmation: "Potwierdź hasło"
+        created_at: "Utworzono"
+  users:
+    Update_password: "Zmień hasło"
+    flash:
+      create: "Użytkownik utworzony"
+      update: "Użytkownik zaktualizowany"
+    index:
+      Listing_users: "Lista użytkowników"
+      Block: "Zablokuj"
+      Unblock: "Odblokuj"
+      Rights: "Uprawnienia"
+      Limits: "Limity"
+    new:
+      New_user: "Nowy użytkownik"
+    edit:
+      Editing_user: "Edycja konta"
+    login:
+      Bad_login_or_password: "Błędny login lub hasło"
+      Account_locked: "Konto niedostępne"
+    rights:
+      Rights_for: "Uprawnienia dla: %{resource}"
+  sessions:
+    please_login: "Zaloguj się, aby kontynuować."
+    new:
+      title: "Logowanie"
+      heading: "Zaloguj się"
+      submit: "Zaloguj się"
+      submitting: "Logowanie…"
+      forgot_password_link: "Nie pamiętasz hasła?"
+      no_account: "Nie masz konta?"
+      register_link: "Zarejestruj się"
+    logged_in: "Zalogowano pomyślnie."
+    logged_out: "Wylogowano."
+    invalid_credentials: "Nieprawidłowy login lub hasło."

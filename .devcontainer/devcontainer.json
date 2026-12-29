@@ -25,7 +25,18 @@
 
   // Configure tool-specific properties.
   // "customizations": {},
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Continue.continue"
+      ]
+    }
+  },
 
+  // "mounts": [
+  //   "source=${localEnv:HOME}/.continue,target=/home/vscode/.continue,type=bind,consistency=cached"
+  // ],
+  
   // Uncomment to connect as root instead. More info: https://containers.dev/implementors/json_reference/#remoteUser.
   // "remoteUser": "root",
 
