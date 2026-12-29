@@ -1,9 +1,27 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+
+if Rails.env.development?
+  require 'factory_bot_rails'
+  FactoryBot.create(:user, :root)
+  FactoryBot.create(:user, :admin)
+  FactoryBot.create(:user, :first)
+  FactoryBot.create(:user, :second)
+
+  # Foldery - Drzewo 1
+  root1 = FactoryBot.create(:folder, name: "Baza Wiedzy", is_public: true)
+  f1_l1 = FactoryBot.create(:folder, name: "Ruby on Rails", parent: root1, is_public: true)
+  FactoryBot.create(:folder, name: "Pundit & Auth", parent: f1_l1, is_public: true)
+  FactoryBot.create(:folder, name: "Inertia JS", parent: f1_l1, is_public: true)
+
+  # Foldery - Drzewo 2
+  root2 = FactoryBot.create(:folder, name: "Projekty")
+  f2_l1 = FactoryBot.create(:folder, name: "Turox CMS", parent: root2)
+  FactoryBot.create(:folder, name: "Backlog", parent: f2_l1)
+
+  FactoryBot.create(:article, :first_first, folder: f1_l1)
+  FactoryBot.create(:article, :first_second, folder: root1)
+  FactoryBot.create(:article, :second_first)
+  FactoryBot.create(:article, :second_second, folder: root2)
+
+  FactoryBot.create(:image, :zachod, folder: root1)
+  FactoryBot.create(:image, :noc, folder: root1)
+end

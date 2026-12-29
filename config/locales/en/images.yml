@@ -1,0 +1,24 @@
+en:
+  activerecord:
+    models:
+      Image: "Image"
+    attributes:
+      image:
+        name: "Name"
+        alt_text: "Alt text"
+        file: "File"
+        folder: "Folder"
+        created_at: "Created at"
+  images:
+    flash:
+      create: "Image created"
+      update: "Image updated"
+    index:
+      title: "Images List"
+      copy_link: "Copy link"
+      delete: "Delete image"
+    new:
+      title: "New Image"
+      no_file: "No file selected"
+    edit:
+      title: "Editing Image"

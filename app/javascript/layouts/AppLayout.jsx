@@ -1,44 +1,23 @@
-import { useState } from 'react'
-import { Link, router, usePage } from '@inertiajs/react'
-import FlashToast from '~/components/FlashToast'
-import SkipLink from '~/components/SkipLink'
-import useI18n from '~/hooks/useI18n'
+import React from 'react';
+import AppNavigation from "~/layouts/AppNavigation";
+import AppFooter from "~/layouts/AppFooter";
+import {Link} from "@inertiajs/react";
+import {turox_root_path} from "@/routes.js";
+import turoxStamp from "~/assets/pieczec_tuptus.png";
 
-import {
-  root_path,
-} from '~/routes'
-import AppNavigation from "./AppNavigation";
-
-export default function AppLayout({ children }) {
-  const { url } = usePage()
-  const { current_user } = usePage().props
-  const { t } = useI18n()
-
-  // Sprawdzamy czy to strona główna (zazwyczaj '/' lub root_path)
-  const isRootPage = url === '/'
-
+function AppLayout({ children }) {
   return (
-      <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
-        <SkipLink />
-
-        <AppNavigation />
-        <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-3.5">
+    <div id="app-layout" className="bg-gray-50 md:bg-application min-h-screen flex flex-col">
+      <AppNavigation />
+      <main className="container mx-auto flex-1 flex flex-col">
           {children}
-        </main>
-
-        <footer className="mx-auto max-w-4xl px-4 py-3.5 text-center text-sm text-gray-600 dark:text-gray-400">
-          {isRootPage ? (
-              <div className="flex flex-col items-center justify-center space-y-2 sm:flex-row sm:space-x-4 sm:space-y-0">
-                <span>{t('common.footer.copyright', { year: new Date().getFullYear() })}</span>
-              </div>
-          ) : (
-              <div>
-                {t('common.footer.copyright', { year: new Date().getFullYear() })}
-              </div>
-          )}
-        </footer>
-
-        <FlashToast />
-      </div>
-  )
+          <Link href={turox_root_path()} className="flex justify-end">
+              <img src={turoxStamp} alt="Pieczec Tuptus" className="w-[48px] h-[48px] "/>
+          </Link>
+      </main>
+      <AppFooter />
+    </div>
+  );
 }
+
+export default AppLayout;

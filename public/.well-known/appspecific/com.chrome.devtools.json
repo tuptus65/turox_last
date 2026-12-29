@@ -1,0 +1,34 @@
+{
+  "protocol-version": "1.1",
+  "allowed-origins": [
+    "chrome-devtools://*",
+    "devtools://*"
+  ],
+  "settings": {
+    "frontend-url": "http://localhost:3000",
+    "debugger-url": "http://localhost:3000",
+    "inspector-url": "http://localhost:3000"
+  },
+  "devtools": {
+    "react": {
+      "enabled": true,
+      "version": "18.x",
+      "source-maps": true,
+      "hot-reloading": true
+    },
+    "rails": {
+      "enabled": true,
+      "version": "8.1",
+      "asset-pipeline": "vite",
+      "debug-mode": true
+    }
+  },
+  "features": {
+    "source-maps": true,
+    "javascript-debugging": true,
+    "network-monitoring": true,
+    "performance-profiling": true,
+    "memory-profiling": true,
+    "react-devtools": true
+  }
+}

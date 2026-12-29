@@ -1,0 +1,8 @@
+class CreateDevicesUsersJoinTable < ActiveRecord::Migration[8.1]
+  def change
+    create_join_table :users, :devices do |t|
+      t.index [ :user_id, :device_id ]
+      t.index [ :device_id, :user_id ]
+    end
+  end
+end

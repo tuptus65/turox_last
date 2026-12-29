@@ -2,21 +2,10 @@
 
 @plugin '@tailwindcss/typography';
 @plugin '@tailwindcss/forms';
+@import 'highlight.js/styles/tokyo-night-dark.css';
 
-.ProseMirror,
-.ProseMirror-focused {
-    outline: none !important;
-}
-
-.prose ul, .prose ol {
-    margin-top: 0.5em;
-    margin-bottom: 0.5em;
-    padding-left: 1.5em;
-}
-
-.prose li {
-    margin-top: 0.1em;
-    margin-bottom: 0.1em;
+.prose a {
+    @apply text-brand font-semibold underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-all;
 }
 
 .prose li p {
@@ -24,50 +13,181 @@
     margin-bottom: 0;
 }
 
-.prose p {
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
+.tiptap a {
+    cursor: text !important;
 }
 
-@utility header {
-    background: transparent url("../assets/top-bg.jpg") no-repeat center bottom;
-    height: 280px;
-    position: relative;
-    margin-bottom: 40px;
+.prose pre {
+    @apply bg-slate-900 text-slate-50 p-4 rounded-lg my-4 overflow-x-auto;
 }
 
-@utility top {
-    position: absolute;
-    top: 240px;
+.prose code {
+    @apply font-mono text-sm px-1 py-0.5 rounded;
 }
+
+.prose img {
+    @apply rounded-xl shadow-lg shadow-gray-900 my-8 mx-auto border border-transparent;
+    max-height: 600px;
+    object-fit: contain;
+}
+
+/* Opcjonalnie: dodaj efekt po najechaniu w edytorze */
+.tiptap img.ProseMirror-selectednode {
+    @apply outline outline-4 outline-brand rounded-xl;
+}
+
+/* Tiptap wymaga specyficznych klas dla kolorowania */
+/*.hljs-comment { @apply text-slate-500 italic; }*/
+/*.hljs-keyword { @apply text-purple-400; }*/
+/*.hljs-string { @apply text-green-400; }*/
+/*.hljs-title { @apply text-blue-400; }*/
 
 @theme {
-    --animate-bounce-in: bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-    --color-primary-50: #f0fdf4;
-    --color-primary-100: #dcfce7;
-    --color-primary-200: #bbf7d0;
-    --color-primary-300: #86efac;
-    --color-primary-400: #4ade80;
-    --color-primary-500: #22c55e;
-    --color-primary-600: #16a34a;
-    --color-primary-700: #15803d;
-    --color-primary-800: #166534;
-    --color-primary-900: #14532d;
-    --color-primary-950: #052e16;
+    --color-brand: var(--color-amber-950);
 }
 
-@keyframes bounce-in {
-    0% {
-        transform: translateY(100%) scale(0.9);
-        opacity: 0;
+@layer base {
+    .prose h1, #app-layout h1 {
+        @apply font-bold text-4xl border-l-8 border-b-2 border-brand pl-2 mb-4;
     }
-    60% {
-        transform: translateY(-8px) scale(1.02);
-        opacity: 1;
+    .prose h2, #app-layout h2 {
+        @apply font-bold text-3xl border-l-8 border-b-2 border-brand pl-2 mb-4;
     }
-    100% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
+    .prose h3, #app-layout h3 {
+        @apply font-bold text-2xl border-l-8 border-b-2 border-brand pl-2 mb-4;
+    }
+    .prose h4, #app-layout h4 {
+        @apply font-bold text-xl border-l-8 border-b-2 border-brand pl-2 mb-4;
+    }
+    .prose h2,
+    .prose h3,
+    .prose h4 {
+        display: flow-root;
+        clear: none;
+    }
+    .prose pre {
+        @apply bg-[#0d1117] rounded-xl p-6 my-8 overflow-x-auto shadow-lg border border-slate-800;
+    }
+    .prose code {
+        @apply font-mono text-[0.9em] leading-relaxed;
+    }
+    .prose code span {
+        color: inherit;
+    }
+}
+
+@utility bg-application {
+    background:
+            url("/assets/backgroundright.jpg") right top repeat-y,
+            url("/assets/backgroundleft.jpg") left top repeat-y,
+            url("/assets/background.jpg") center top repeat;
+}
+
+@layer components {
+    @media (min-width: 768px) {
+        #app-layout header#page-header {
+            background: url("/assets/top-bg.jpg") center bottom no-repeat;
+            @apply h-[280px] relative mb-4;
+        }
+
+        #app-layout header#page-header nav {
+            @apply absolute top-[230px];
+        }
+    }
+
+    #app-layout article {
+        /*background-color: #F5E4CA;*/
+        /* Używamy stałych szerokości dla bocznych krawędzi papieru (np. 40px) */
+        background-image: url("/assets/oldpaper-997-c-l.png"),
+        url("/assets/oldpaper-997-c-r.png"),
+        url("/assets/oldpaper-997-c-c.png");
+        background-position: left top, right top, center top;
+        background-repeat: repeat-y, repeat-y, repeat-y;
+        background-size: 40px auto, 40px auto, calc(100% - 80px) auto;
+
+        padding: 0 50px;
+        margin: 170px auto;
+        display: flow-root;
+        position: relative;
+    }
+
+    #app-layout article::before {
+        content: "";
+        position: absolute;
+        top: -170px;
+        left: 0;
+        right: 0;
+        height: 170px;
+        background-image: url("/assets/oldpaper-997-g-l.png"),
+        url("/assets/oldpaper-997-g-r.png"),
+        url("/assets/oldpaper-997-g-c.png");
+        background-position: left top, right top, center top;
+        background-repeat: no-repeat;
+        background-size: 40px 100%, 40px 100%, calc(100% - 80px) 100%;
+        z-index: 10;
+    }
+
+    #app-layout article::after {
+        content: "";
+        position: absolute;
+        bottom: -135px;
+        left: 0;
+        right: 0;
+        height: 135px;
+        background-image:
+                url("/assets/oldpaper-997-d-l.png"),
+                url("/assets/oldpaper-997-d-r.png"),
+                url("/assets/oldpaper-997-d-c.png");
+        background-position: left bottom, right bottom, center bottom;
+        background-repeat: no-repeat;
+        background-size: 40px 100%, 40px 100%, calc(100% - 80px) 100%;
+        z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+        #app-layout article {
+            background-size: 26px auto, 26px auto, calc(100% - 50px) auto;
+            padding: 0 35px;
+            margin: 100px auto;
+        }
+        #app-layout article::before {
+            height: 100px;
+            background-size: 26px 100%, 26px 100%, calc(100% - 50px) 100%;
+            top: -99px;
+        }
+        #app-layout article::after {
+            height: 80px;
+            background-size: 26px 100%, 26px 100%, calc(100% - 50px) 100%;
+            bottom: -79px;
+        }
+    }
+
+    #folder-menu,
+    #app-layout article aside {
+        @apply bg-[#F5E4CA];
+        @apply border-[#F5E4CA];
+        @apply shadow shadow-md shadow-gray-400;
+    }
+
+    #folder-menu ul::before,
+    #app-layout article aside nav ul::before {
+        @apply w-full h-[20px] block -scale-y-100 mb-2;
+        content: '';
+        background-image: url("/assets/h3bg.gif");
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+    #folder-menu ul:after,
+    #app-layout article aside nav ul::after {
+        @apply w-full h-[20px] block mt-2;
+        content: '';
+        background-image: url("/assets/h3bg.gif");
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+
+    #folder-menu ul a,
+    #app-layout article aside nav ul a {
+        @apply text-brand font-semibold underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-all;
     }
 }

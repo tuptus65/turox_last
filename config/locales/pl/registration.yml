@@ -1,0 +1,15 @@
+pl:
+  registration:
+    title: "Rejestracja"
+    new:
+      Register: "Zarejestruj się"
+    confirmation:
+      message: |
+        Wyłaliśmy Ci e-mail z kodem potwierdzenia.
+        Sprawdź swoją skrzynkę.
+      code: "Kod"
+      Confirm: "Potwierdzenie"
+  mail_confirmation:
+    subject: "Potwierdzenie rejestracji"
+    hello: "Witaj %{user}"
+    message: "Twój kod potwierdzający to: %{token}"

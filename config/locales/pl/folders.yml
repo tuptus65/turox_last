@@ -1,0 +1,30 @@
+pl:
+  activerecord:
+    models:
+      Folder: "Folder"
+    attributes:
+      folder:
+        name: "Nazwa"
+        parent: "Folder nadrzędny"
+        is_public: "Publiczny"
+        created_at: "Utworzono"
+  folders:
+    uncategorized: "Nieprzypisane"
+    flash:
+      create: "Folder utworzony"
+      update: "Folder zaktualizowany"
+    index:
+      title: "Lista folderów"
+      articles_in_folder: "Artykuły w tym folderze"
+      images_in_folder: "Obrazki w tym folderze"
+      delete_folder: "Usuń folder"
+      no_articles: "Brak artykułów w tym folderze."
+      no_images: "Brak obrazków w tym folderze."
+      new_folder: "Nowy podfolder"
+      new_article: "Nowy artykuł"
+      new_image: "Nowy obrazek"
+      select_folder: "Wybierz folder z listy po lewej, aby zobaczyć zawartość."
+    new:
+      title: "Nowy folder"
+    edit:
+      title: "Edycja folderu"

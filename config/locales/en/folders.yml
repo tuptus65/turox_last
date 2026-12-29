@@ -1,0 +1,30 @@
+pl:
+  activerecord:
+    models:
+      Folder: "Folder"
+    attributes:
+      folder:
+        name: "Name"
+        parent: "Parent"
+        is_public: "Public"
+        created_at: "Created at"
+  folders:
+    uncategorized: "Uncategorized"
+    flash:
+      create: "Folder created"
+      update: "Folder updated"
+    index:
+      title: "Folders List"
+      articles_in_folder: "Articles in folder"
+      images_in_folder: "Images in folder"
+      delete_folder: "Delete folder"
+      no_articles: "No articles in folder"
+      no_images: "No images in folder"
+      new_folder: "New Subfolder"
+      new_article: "New Article"
+      new_image: "New Image"
+      select_folder: "Select folder on left to see content"
+    new:
+      title: "New folder"
+    edit:
+      title: "Edit folder"

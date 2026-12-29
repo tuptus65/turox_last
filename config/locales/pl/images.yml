@@ -1,0 +1,24 @@
+pl:
+  activerecord:
+    models:
+      Image: "Obrazek"
+    attributes:
+      image:
+        name: "Nazwa"
+        alt_text: "Tekst alternatywny"
+        file: "Plik"
+        folder: "Folder nadrzędny"
+        created_at: "Utworzono"
+  images:
+    flash:
+      create: "Obrazek utworzony"
+      update: "Obrazek zaktualizowany"
+    index:
+      title: "Lista obrazków"
+      copy_link: "Kopiuj link"
+      delete: "Usuń obrazek"
+    new:
+      title: "Nowy obrazek"
+      no_file: "Brak pliku"
+    edit:
+      title: "Edycja obrazka"

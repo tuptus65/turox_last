@@ -1,0 +1,11 @@
+en:
+  registration:
+    title: "Registration"
+    new:
+      Register: "Register"
+    confirmation:
+      message: |
+        We send e-mail to you with confirmation code.
+        Please check your e-mail.
+      code: "Code"
+      Confirm: "Confirm"

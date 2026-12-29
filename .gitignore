@@ -10,6 +10,10 @@
 # Ignore all environment files.
 /.env*
 
+# Ignore JetBrain env
+.idea
+.codeiumignore
+
 # Ignore all logfiles and tempfiles.
 /log/*
 /tmp/*
@@ -43,10 +47,13 @@
 /public/vite*
 node_modules
 # Vite uses dotenv and suggests to ignore local-only env files. See
-# https://vite.dev/guide/env-and-mode.html#env-files
+# https://vitejs.dev/guide/env-and-mode.html#env-files
 *.local
 
 
 # Ignore automatically generated js-routes files.
 /app/javascript/routes.js
 /app/javascript/routes.d.ts
+
+# Ignore automatically generated i18n-js files.
+/app/javascript/locales.json

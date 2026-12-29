@@ -2,28 +2,41 @@
   "name": "app",
   "private": true,
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-react": "^6.4.0",
     "vite": "^8.4.6",
     "vite-plugin-ruby": "^5.2.5"
   },
   "scripts": {
-    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
-    "build:css": "npx @tailwindcss/cli -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
+    "dev": "bundle exec i18n export && vite dev",
+    "build": "bundle exec i18n export && vite build",
+    "preview": "bundle exec i18n export && vite preview"
   },
   "dependencies": {
+    "@fingerprintjs/fingerprintjs": "^5.0.1",
     "@headlessui/react": "^2.2.9",
     "@heroicons/react": "^2.2.0",
     "@inertiajs/react": "^3.12.0",
-    "@inertiajs/vite": "^3.12.0",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/forms": "^0.5.11",
-    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/typography": "^0.5.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tiptap/extension-code-block-lowlight": "^3.14.0",
+    "@tiptap/extension-image": "^3.14.0",
+    "@tiptap/extension-link": "^3.14.0",
+    "@tiptap/pm": "^3.14.0",
+    "@tiptap/react": "^3.14.0",
+    "@tiptap/starter-kit": "^3.14.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axios": "^1.23.0",
+    "blueimp-md5": "^2.19.0",
+    "highlight.js": "^11.11.1",
     "i18n-js": "^4.5.4",
+    "lodash": "^4.17.21",
+    "lowlight": "^3.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "vite-plugin-watch": "^0.3.1"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true

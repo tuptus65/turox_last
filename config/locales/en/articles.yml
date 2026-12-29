@@ -1,0 +1,23 @@
+en:
+  activerecord:
+    models:
+      article: "Article"
+    attributes:
+      article:
+        title: "Title"
+        content: "Content"
+        user: "Author"
+        sandbox: "Sandbox"
+        folder: "Folder"
+        created_at: "Created at"
+  articles:
+    flash:
+      create: "Article created"
+      update: "Article updated"
+    index:
+      title: "Articles List"
+      new_article: "New Article"
+    new:
+      title: "New Article"
+    edit:
+      title: "Article Edit"

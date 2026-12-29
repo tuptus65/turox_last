@@ -1,0 +1,2 @@
+module Turox::HomeHelper
+end

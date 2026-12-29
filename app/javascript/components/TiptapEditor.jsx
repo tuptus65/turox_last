@@ -1,238 +1,269 @@
-// app/frontend/components/TiptapEditor.jsx
-import { useEditor, EditorContent } from '@tiptap/react'
+import {useEditor, EditorContent} from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
+import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
-import TextAlign from '@tiptap/extension-text-align'
 import {
-  LiaBoldSolid,
-  LiaItalicSolid,
-  LiaStrikethroughSolid,
-  LiaListUlSolid,
-  LiaListOlSolid,
-  LiaQuoteLeftSolid,
-  LiaLinkSolid,
-  LiaUnlinkSolid,
-  LiaAlignLeftSolid,
-  LiaAlignCenterSolid,
-  LiaAlignRightSolid,
-  LiaAlignJustifySolid,
-} from 'react-icons/lia'
-import {useEffect} from "react";
+  LuBold, LuImage, LuItalic, LuHeading2, LuHeading3, LuHeading4,
+  LuLink, LuUnlink,LuList, LuListOrdered, LuQuote, LuUndo, LuRedo, LuCode
+} from "react-icons/lu"
+import CodeBlockLowlight from '@tiptap/extension-code-block-lowlight'
+import { common, createLowlight } from 'lowlight'
+import ImageSelectorModal from "~/components/ImageSelectorModal"
+import {useState} from "react";
 
-export default function TiptapEditor({ value, onChange, error }) {
+const lowlight = createLowlight(common)
+
+const SUPPORTED_LANGUAGES = [
+  { label: 'Auto', value: null },
+  { label: 'Ruby', value: 'ruby' },
+  { label: 'PHP', value: 'php' },
+  { label: 'Phyton', value: 'phyton' },
+  { label: 'JavaScript', value: 'javascript' },
+  { label: 'HTML', value: 'xml' }, // highlight.js używa xml dla HTML
+  { label: 'CSS', value: 'css' },
+  { label: 'SQL', value: 'sql' },
+  { label: 'Shell', value: 'bash' },
+  { label: 'DNS', value: 'dns' },
+  { label: 'Dockerfile', value: 'dockerfile' },
+  { label: 'JSON', value: 'json' },
+  { label: 'Nginx', value: 'nginx' },
+  { label: 'Typescript', value: 'typescript' },
+  { label: 'YAML', value: 'yaml' },
+];
+
+const CustomImage = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      class: {
+        default: 'w-full h-auto rounded-lg',
+        renderHTML: attributes => ({
+          class: attributes.class,
+        }),
+      },
+    }
+  },
+})
+
+export default function TiptapEditor({value, onChange, folderId= null}) {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [initialImageData, setInitialImageData] = useState(null)
   const editor = useEditor({
     extensions: [
-      StarterKit,
-      Link.configure({
-        openOnClick: false,
-        HTMLAttributes: {
-          className: 'text-primary-600 underline dark:text-primary-400 cursor-pointer',
-        },
-      }),
-      TextAlign.configure({
-        types: ['heading', 'paragraph'],
-      }),
+        StarterKit.configure({
+          codeBlock: false,
+        }),
+        CodeBlockLowlight.configure({
+          lowlight,
+          languageClassPrefix: 'language-',
+          exitOnTripleEnter: true,
+        }),
+        CustomImage,
+        Link.configure({
+          openOnClick: false,
+          linkOnPaste: true,
+        }),
     ],
     content: value,
-    onUpdate: ({ editor }) => {
+    onUpdate: ({editor}) => {
       onChange(editor.getHTML())
     },
     editorProps: {
       attributes: {
-        className: 'min-h-[240px] w-full p-4 text-sm text-gray-900 outline-none focus:outline-none dark:text-gray-100',
+        class: 'prose prose-slate max-w-none focus:outline-none min-h-[300px] p-4 border rounded-md shadow-sm bg-white flow-root',
+      },
+      handleClick: (view, pos, event) => {
+        const { target } = event;
+
+        // Jeśli kliknięty element to link (lub dziecko linku)
+        if (target.tagName === 'A' || target.closest('a')) {
+          event.preventDefault();
+          return true;
+        }
+        return false;
       },
     },
   })
 
-  useEffect(() => {
-    if (editor && value !== undefined && value !== editor.getHTML()) {
-      // Sprawdzamy, czy treść rzeczywiście się różni, aby nie zapętlić kursorów
-      const isSame = editor.getHTML() === value
-      if (!isSame) {
-        editor.commands.setContent(value || '')
-      }
-    }
-  }, [value, editor])
+  if (!editor) return null
 
-  if (!editor) {
-    return null
+  const setLanguage = (lang) => {
+    editor.chain().focus().updateAttributes('codeBlock', { language: lang }).run()
   }
 
-  // Funkcja obsługująca okno dialogowe linku
+  const openImageModal = () => {
+    const attrs = editor.getAttributes('image')
+
+    const currentData = attrs.src ? {
+      url: attrs.src,
+      alt: attrs.alt,
+      alignment: attrs.class?.includes('float-left') ? 'left' :
+          attrs.class?.includes('float-right') ? 'right' : 'full'
+    } : null
+
+    setInitialImageData(currentData)
+    setIsModalOpen(true)
+  }
+
+  const handleImageInsert = ({ url, alt, alignment }) => {
+    let className = "rounded-lg shadow-sm !mt-0 mb-4 "
+    if (alignment === 'left') className += "md:float-left !mr-6 md:w-1/3"
+    else if (alignment === 'right') className += "md:float-right !ml-6 md:w-1/3"
+    else className += "w-full block mx-auto"
+
+    // Jeśli edytujemy zaznaczony obrazek, używamy updateAttributes
+    if (editor.isActive('image')) {
+      editor.chain().focus().updateAttributes('image', {
+        src: url,
+        alt: alt,
+        class: className
+      }).run()
+    } else {
+      // Jeśli nie, wstawiamy nowy
+      editor.chain().focus().setImage({
+        src: url,
+        alt: alt,
+        class: className
+      }).run()
+    }
+
+    setIsModalOpen(false)
+  }
   const setLink = () => {
     const previousUrl = editor.getAttributes('link').href
-    const url = window.prompt('Wprowadź adres URL linku:', previousUrl)
+    const url = window.prompt('Podaj URL adresu:', previousUrl)
 
-    if (url === null) {
-      return
-    }
+    if (url === null) return
 
     if (url === '') {
       editor.chain().focus().extendMarkRange('link').unsetLink().run()
       return
     }
-
     editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run()
   }
 
-  const ToolbarButton = ({ onClick, isActive, disabled, title, children }) => (
+  return (
+      <div className="tiptap-container border border-gray-400 rounded-md overflow-hidden">
+        <div className="bg-gray-50 border-gray-400 p-2 flex gap-2 flex-wrap">
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleBold().run()}
+              active={editor.isActive('bold')}
+              icon={<LuBold/>}
+          />
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleItalic().run()}
+              active={editor.isActive('italic')}
+              icon={<LuItalic/>}
+          />
+          <div className="w-[1px] h-6 bg-gray-300 mx-1"/>
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleHeading({level: 2}).run()}
+              active={editor.isActive('heading', {level: 2})}
+              icon={<LuHeading2/>}
+          />
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleHeading({level: 3}).run()}
+              active={editor.isActive('heading', {level: 3})}
+              icon={<LuHeading3/>}
+          />
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleHeading({level: 4}).run()}
+              active={editor.isActive('heading', {level: 4})}
+              icon={<LuHeading4/>}
+          />
+          <div className="w-[1px] h-6 bg-gray-300 mx-1"/>
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleBulletList().run()}
+              active={editor.isActive('bulletList')}
+              icon={<LuList/>}
+          />
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleOrderedList().run()}
+              active={editor.isActive('orderedList')}
+              icon={<LuListOrdered/>}
+          />
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleBlockquote().run()}
+              active={editor.isActive('blockquote')}
+              icon={<LuQuote/>}
+          />
+          <div className="w-[1px] h-6 bg-gray-300 mx-1"/>
+          <MenuButton
+              onClick={() => editor.chain().focus().undo().run()}
+              disabled={!editor.can().undo()}
+              icon={<LuUndo/>}
+          />
+          <MenuButton
+              onClick={() => editor.chain().focus().redo().run()}
+              disabled={!editor.can().redo()}
+              icon={<LuRedo/>}
+          />
+          <div className="w-[1px] h-6 bg-gray-300 mx-1"/>
+          <MenuButton
+              onClick={() => editor.chain().focus().toggleCodeBlock().run()}
+              active={editor.isActive('codeBlock')}
+              icon={<LuCode />}
+          />
+          {editor.isActive('codeBlock') && (
+              <select
+                  className="ml-2 bg-white border border-gray-300 rounded px-2 py-1 text-xs font-sans outline-none focus:ring-1 focus:ring-brand"
+                  value={editor.getAttributes('codeBlock').language || ''}
+                  onChange={(e) => setLanguage(e.target.value)}
+              >
+                {SUPPORTED_LANGUAGES.map((lang) => (
+                    <option key={lang.value || 'auto'} value={lang.value || ''}>
+                      {lang.label}
+                    </option>
+                ))}
+              </select>
+          )}
+          <MenuButton
+              onClick={() => openImageModal()}
+              icon={<LuImage />}
+              active={isModalOpen}
+          />
+          <MenuButton
+              onClick={setLink}
+              active={editor.isActive('link')}
+              icon={<LuLink />}
+          />
+
+          {/* Przycisk do szybkiego usuwania linku */}
+          {editor.isActive('link') && (
+              <MenuButton
+                  onClick={() => editor.chain().focus().unsetLink().run()}
+                  icon={<LuUnlink />}
+              />
+          )}
+        </div>
+
+        <EditorContent editor={editor} className="font-serif"/>
+
+        {isModalOpen && (
+            <ImageSelectorModal
+                folderId={folderId}
+                initialData={initialImageData}
+                onClose={() => setIsModalOpen(false)}
+                onSelect={handleImageInsert}
+            />
+        )}
+      </div>
+  )
+}
+
+function MenuButton({onClick, active, icon, disabled}) {
+  return (
       <button
           type="button"
           onClick={onClick}
           disabled={disabled}
-          title={title}
-          className={`p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300 disabled:opacity-40 disabled:cursor-not-allowed ${
-              isActive ? 'bg-gray-200 dark:bg-gray-700 text-primary-700 dark:text-primary-300 font-bold' : ''
-          }`}
+          className={`
+            p-2 rounded transition-all
+            ${active ? 'bg-brand text-white' : 'bg-transparent text-gray-600 hover:bg-gray-200'}
+            ${disabled ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}
+          `}
       >
-        {children}
+        <span className="text-lg">{icon}</span>
       </button>
-  )
-
-  const ToolbarDivider = () => (
-      <div className="mx-1 h-4 w-px bg-gray-300 dark:bg-gray-700" />
-  )
-
-  return (
-      <div className={`w-full rounded-md border bg-white dark:bg-gray-900 overflow-hidden focus-within:ring-2 focus-within:ring-primary-600 focus-within:border-transparent ${
-          error ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'
-      }`}>
-        {/* Pasek narzędzi */}
-        <div className="flex flex-wrap items-center gap-1 border-b border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800/50">
-
-          {/* Podstawowe formatowanie */}
-          <ToolbarButton
-              onClick={() => editor.chain().focus().toggleBold().run()}
-              isActive={editor.isActive('bold')}
-              title="Pogrubienie"
-          >
-            <LiaBoldSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().toggleItalic().run()}
-              isActive={editor.isActive('italic')}
-              title="Kursywa"
-          >
-            <LiaItalicSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().toggleStrike().run()}
-              isActive={editor.isActive('strike')}
-              title="Przekreślenie"
-          >
-            <LiaStrikethroughSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarDivider />
-
-          {/* Nagłówki */}
-          <ToolbarButton
-              onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-              isActive={editor.isActive('heading', { level: 2 })}
-              title="Nagłówek 2"
-          >
-            <span className="flex items-center text-xs font-bold px-0.5">H2</span>
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-              isActive={editor.isActive('heading', { level: 3 })}
-              title="Nagłówek 3"
-          >
-            <span className="flex items-center text-xs font-bold px-0.5">H3</span>
-          </ToolbarButton>
-
-          <ToolbarDivider />
-
-          {/* Wyrównanie tekstu */}
-          <ToolbarButton
-              onClick={() => editor.chain().focus().setTextAlign('left').run()}
-              isActive={editor.isActive({ textAlign: 'left' })}
-              title="Wyrównaj do lewej"
-          >
-            <LiaAlignLeftSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().setTextAlign('center').run()}
-              isActive={editor.isActive({ textAlign: 'center' })}
-              title="Wyśrodkuj"
-          >
-            <LiaAlignCenterSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().setTextAlign('right').run()}
-              isActive={editor.isActive({ textAlign: 'right' })}
-              title="Wyrównaj do prawej"
-          >
-            <LiaAlignRightSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().setTextAlign('justify').run()}
-              isActive={editor.isActive({ textAlign: 'justify' })}
-              title="Wyjustuj"
-          >
-            <LiaAlignJustifySolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarDivider />
-
-          {/* Listy i Cytat */}
-          <ToolbarButton
-              onClick={() => editor.chain().focus().toggleBulletList().run()}
-              isActive={editor.isActive('bulletList')}
-              title="Lista wypunktowana"
-          >
-            <LiaListUlSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().toggleOrderedList().run()}
-              isActive={editor.isActive('orderedList')}
-              title="Lista numerowana"
-          >
-            <LiaListOlSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().toggleBlockquote().run()}
-              isActive={editor.isActive('blockquote')}
-              title="Cytat"
-          >
-            <LiaQuoteLeftSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarDivider />
-
-          {/* Linki */}
-          <ToolbarButton
-              onClick={setLink}
-              isActive={editor.isActive('link')}
-              title="Wstaw / Edytuj link"
-          >
-            <LiaLinkSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-          <ToolbarButton
-              onClick={() => editor.chain().focus().unsetLink().run()}
-              disabled={!editor.isActive('link')}
-              title="Usuń link"
-          >
-            <LiaUnlinkSolid className="h-5 w-5" />
-          </ToolbarButton>
-
-        </div>
-
-        {/* Zawartość edytora ze stałym wrapperem prose */}
-        <div className="prose dark:prose-invert max-w-none">
-          <EditorContent editor={editor} />
-        </div>
-
-        {error && <p className="p-2 text-sm text-red-600 bg-red-50 dark:bg-red-950/50">{error}</p>}
-      </div>
   )
 }

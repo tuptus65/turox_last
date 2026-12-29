@@ -1,172 +1,163 @@
 import {Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems} from '@headlessui/react'
 import {Bars3Icon, XMarkIcon} from '@heroicons/react/24/outline'
 import {Link, usePage} from "@inertiajs/react";
-import {
-    root_path,
-} from "~/routes";
-import useI18n from "~/hooks/useI18n";
-import Logo from "~/components/Logo";
-import {LiaChevronDownSolid, LiaHomeSolid, LiaKeySolid, LiaUserCircleSolid, LiaBellSolid} from "react-icons/lia";
+import {about_path, login_path, logout_path, root_path, admin_root_path, profile_path, folder_path } from "@/routes.js";
+import { useI18n } from "@/utils/useI18n";
+import Avatar from "~/components/Avatar";
+
+import turoxLogo from '../assets/turox_logo_full.png'
 
 function classNames(...classes) {
-    return classes.filter(Boolean).join(' ')
+  return classes.filter(Boolean).join(' ')
 }
 
-const MENU_ITEM_CLASS =
-    'flex items-center gap-2 px-4 py-3 text-sm text-gray-700 data-focus:bg-gray-100 dark:text-gray-300 dark:data-focus:bg-gray-700'
-
 function AppNavigation() {
-    const { t } = useI18n();
-    const { current_user } = usePage().props
-    const {url} = usePage()
-    const isCurrent = (href) => {
-        if (href === '#' || href === '') return false
-        if (url === root_path()) return false
-        return url.startsWith(href)
-    }
+  const {t} = useI18n()
+  const {current_user, menu_folders } = usePage().props
+  const { url } = usePage()
 
-    const unreadCount = current_user?.notifications_count || 0;
+  const isCurrent = (href) => {
+    if (href === '#' || href === '') return false
+    if (url === root_path()) return false
+    return url.startsWith(href)
+  }
 
-    const navigation = [
-        // {name: "Portfolio", href: projects_path()},
-        // {name: "O mnie", href: about_path()},
-        // {name: "Kontakt", href: contact_path()}
-    ]
-    // if (current_user && current_user.canViewUsers) {
-    //     navigation.push({
-    //         name: t('menu.Users'), href: users_path()
-    //     })
-    // }
-    // if (current_user && current_user.canViewContacts) {
-    //     navigation.push({
-    //         name: t('menu.Contacts'), href: contacts_path()
-    //     })
-    // } else {
-    //     navigation.push({
-    //         name: t('menu.Contact'), href: new_contact_path()
-    //     })
-    // }
+  const folderNavigation = (menu_folders || []).map(folder => ({
+    name: folder.name,
+    href: folder_path(folder.slug),
+  }))
 
-    return (
-        <>
-        <Disclosure as="nav" className="header relative border-b border-gray-300 bg-white/70 backdrop-blur-md sticky top-0 z-[100]">
-            <div className="max-w-4xl mx-auto flex-1 relative top-[240px]">
-                <div className="relative flex items-center justify-between">
+  const navigation = [
+    ...folderNavigation,
+    {name: t('menu.About'), href: about_path()},
+  ]
 
-                    {/* Mobile menu button */}
-                    <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
-                        <DisclosureButton className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-500 hover:bg-gray-100 focus:outline-none">
-                            <Bars3Icon aria-hidden="true" className="block size-6 group-data-open:hidden"/>
-                            <XMarkIcon aria-hidden="true" className="hidden size-6 group-data-open:block"/>
-                        </DisclosureButton>
-                    </div>
-
-                    <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
-                        <div className="flex shrink-0 items-center">
-                            <Link href={root_path()}>
-                                <LiaHomeSolid className="h-7 w-7 text-white" />
-                            </Link>
-                        </div>
-
-                        <div className="hidden sm:ml-10 sm:block">
-                            <div className="flex space-x-2">
-                                {navigation.map((item) => (
-                                    <Link
-                                        key={item.name}
-                                        href={item.href}
-                                        className={classNames(
-                                            isCurrent(item.href)
-                                                ? 'bg-white text-primary-700' : 'text-slate-100',
-                                            'rounded-xl px-4 py-2 text-md font-semibold transition-all'
-                                        )}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                        {/*{!current_user && (*/}
-                        {/*    <Link*/}
-                        {/*        href={new_session_path()}*/}
-                        {/*        className="text-md font-bold text-slate-700 hover:text-blue-600 transition-colors"*/}
-                        {/*    >*/}
-                        {/*        Login*/}
-                        {/*    </Link>*/}
-                        {/*)}*/}
-
-                        {current_user && (
-                            <Menu as="div" className="relative ml-3">
-                                <MenuButton
-                                    className="flex text-slate-100 hover:text-blue-600 hover:bg-slate-100 hover:font-bold px-2 py-2 transition-all"
-                                    aria-label={t('menu.UserOptions')}
-                                >
-                                    <span>{current_user.login}</span>
-                                    <LiaChevronDownSolid aria-hidden="true" className="text-xs" />
-                                    <span className="sr-only">Otwiera menu usera</span>
-                                </MenuButton>
-                                <MenuItems className="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-xl bg-white py-2 shadow-xl border border-gray-100 focus:outline-none transition">
-                                    {/*<MenuItem>*/}
-                                    {/*    <Link href={notifications_path()} className={MENU_ITEM_CLASS}>*/}
-                                    {/*        <span className="flex items-center gap-2">*/}
-                                    {/*            <LiaBellSolid aria-hidden="true" className="text-lg" />*/}
-                                    {/*            {t('menu.Notifications')}*/}
-                                    {/*        </span>*/}
-                                    {/*        {unreadCount > 0 && (*/}
-                                    {/*            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">*/}
-                                    {/*                {unreadCount}*/}
-                                    {/*            </span>*/}
-                                    {/*        )}*/}
-                                    {/*    </Link>*/}
-                                    {/*</MenuItem>*/}
-                                    {/*<MenuItem>*/}
-                                    {/*    <Link href={edit_profile_path(current_user.profile_id)} className={MENU_ITEM_CLASS}>*/}
-                                    {/*        <LiaUserCircleSolid aria-hidden="true" />*/}
-                                    {/*        {t('menu.Profile')}*/}
-                                    {/*    </Link>*/}
-                                    {/*</MenuItem>*/}
-                                    {/*<MenuItem>*/}
-                                    {/*    <Link href={edit_password_path()} className={MENU_ITEM_CLASS}>*/}
-                                    {/*        <LiaKeySolid aria-hidden="true" />*/}
-                                    {/*        {t('nav.change_password')}*/}
-                                    {/*    </Link>*/}
-                                    {/*</MenuItem>*/}
-                                    {/*<hr className="my-1 border-gray-100" />*/}
-                                    <MenuItem>
-                                        <Link href={logout_path()} method="get" as="button" className={`w-full text-left text-red-700 dark:text-red-400 ${MENU_ITEM_CLASS}`}>
-                                            Logout
-                                        </Link>
-                                    </MenuItem>
-                                </MenuItems>
-                            </Menu>
-                        )}
-                    </div>
-                </div>
+  return (
+      <header id="page-header">
+      <Disclosure as="nav" className="relative">
+        <div className="container mx-auto">
+          <div className="relative flex h-16 items-center justify-between">
+            <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
+              {/* Mobile menu button*/}
+              <DisclosureButton
+                  className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-white/5 hover:text-white focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500">
+                <span className="absolute -inset-0.5"/>
+                <span className="sr-only">Open main menu</span>
+                <Bars3Icon aria-hidden="true" className="block size-6 group-data-open:hidden"/>
+                <XMarkIcon aria-hidden="true" className="hidden size-6 group-data-open:block"/>
+              </DisclosureButton>
             </div>
+            <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
+              <div className="flex shrink-0 items-center bg-white">
+                <Link href="/">
+                  <img
+                      alt="Turox logo"
+                      src={turoxLogo}
+                      className="h-9 w-auto"
+                  />
+                </Link>
+              </div>
+              <div className="hidden sm:ml-6 sm:block">
+                <div className="flex space-x-4">
+                  {navigation.map((item) => {
+                    const active = isCurrent(item.href)
+                    return (
+                      <a
+                          key={item.name}
+                          href={item.href}
+                          aria-current={active ? 'page' : undefined}
+                          className={classNames(
+                              active ? 'bg-gray-900 text-white' : 'text-white hover:bg-gray-100 hover:text-gray-900',
+                              'rounded-md px-3 py-2 text-sm font-medium',
+                          )}
+                      >
+                        {item.name}
+                      </a>
+                  )})}
+                  {(current_user && current_user.canViewPanel) && (
+                      <a
+                          href={admin_root_path()}
+                          className={
+                              'rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-gray-100 hover:text-gray-900'
+                          }
+                      >
+                        {'Panel'}
+                      </a>
 
-            {/* Mobile Panel */}
-            <DisclosurePanel className="sm:hidden bg-white border-t border-gray-100">
-                <div className="space-y-1 px-4 pt-2 pb-6">
-                    {navigation.map((item) => (
-                        <DisclosureButton
-                            key={item.name}
-                            as={Link}
-                            href={item.href}
-                            className={classNames(
-                                isCurrent(item.href) ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-gray-50',
-                                'block rounded-lg px-3 py-3 text-base font-bold',
-                            )}
-                        >
-                            {item.name}
-                        </DisclosureButton>
-                    ))}
+                  )}
                 </div>
-            </DisclosurePanel>
-        </Disclosure>
-        </>
-    )
+              </div>
+            </div>
+            <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+              {/* Profile dropdown */}
+              {current_user && (
+                  <Menu as="div" className="relative ml-3">
+                    <MenuButton
+                        className="relative flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                      <span className="absolute -inset-1.5"/>
+                      <span className="sr-only">Open user menu</span>
+                      <Avatar
+                        user={current_user}
+                        size={32}
+                      />
+                    </MenuButton>
+
+                    <MenuItems
+                        className="z-20 absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg outline outline-black/5 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
+                    >
+                      <MenuItem>
+                        <a
+                            href={ profile_path() }
+                            className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:outline-hidden"
+                        >
+                          {t('menu.Profile')}
+                        </a>
+                      </MenuItem>
+                      <MenuItem>
+                        <Link
+                            href={logout_path()}
+                            method='delete'
+                            className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:outline-hidden w-full text-left"
+                        >
+                          Logout
+                        </Link>
+                      </MenuItem>
+                    </MenuItems>
+                  </Menu>
+              )}
+              {!current_user && (
+                  <Link
+                      href={login_path()}
+                      className={'text-white hover:bg-gray-100 hover:text-gray-900'}
+                  >
+                    Login
+                  </Link>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <DisclosurePanel className="sm:hidden">
+          <div className="space-y-1 px-2 pt-2 pb-3 bg-white rounded border-2 border-gray-500">
+            {navigation.map((item) => (
+                <DisclosureButton
+                    key={item.name}
+                    as="a"
+                    href={item.href}
+                    aria-current={item.current ? 'page' : undefined}
+                    className={classNames(
+                        item.current ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900',
+                        'block rounded-md px-3 py-2 text-base font-medium',
+                    )}
+                >
+                  {item.name}
+                </DisclosureButton>
+            ))}
+          </div>
+        </DisclosurePanel>
+      </Disclosure>
+      </header>
+  )
 }
 
 export default AppNavigation;

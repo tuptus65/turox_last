@@ -5,7 +5,5 @@ InertiaRails.configure do |config|
   config.encrypt_history = true
   config.always_include_errors_hash = true
   config.use_script_element_for_initial_page = true
-  config.use_data_inertia_head_attribute = true
-  config.server_head = true
-  config.convert_fragment_redirects = true
+  config.deep_merge_shared_data = true
 end

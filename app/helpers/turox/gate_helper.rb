@@ -1,0 +1,2 @@
+module Turox::GateHelper
+end

@@ -1,0 +1,23 @@
+pl:
+  activerecord:
+    models:
+      article: "Artykuł"
+    attributes:
+      article:
+        title: "Tytuł"
+        content: "Treść"
+        user: "Autor"
+        sandbox: "Piaskownica"
+        folder: "Folder"
+        created_at: "Utworzono"
+  articles:
+    flash:
+      create: "Artykuł utworzony"
+      update: "Artykuł zaktualizowany"
+    index:
+      title: "Lista artykułów"
+      new_article: "Nowy artykuł"
+    new:
+      title: "Nowy artykuł"
+    edit:
+      title: "Edycja artykułu"
