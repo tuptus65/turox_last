@@ -4,7 +4,7 @@ import { ChevronRightIcon, HomeIcon } from '@heroicons/react/20/solid';
 
 export default function Breadcrumbs({ breadcrumbs }) {
   return (
-      <nav className="pl-2 md:pl-0 flex mb-4 text-sm text-gray-500" aria-label="Breadcrumb">
+      <nav className="pl-2 md:pl-0 flex mb-4 text-sm text-brand" aria-label="Breadcrumb">
         <ol className="flex items-center space-x-2">
           <li>
             <Link href={root_path()} className="hover:text-gray-700">

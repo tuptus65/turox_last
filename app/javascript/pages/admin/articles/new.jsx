@@ -2,7 +2,7 @@ import {Head, Link, useForm} from '@inertiajs/react'
 import AdminLayout from '~/layouts/AdminLayout'
 import { useI18n } from "~/utils/useI18n"
 import Form from './form'
-import {admin_folder_path} from "~/routes"
+import {admin_folder_path, admin_articles_path} from "~/routes"
 import {LiaArrowLeftSolid} from "react-icons/lia"
 
 export default function New({ article }) {

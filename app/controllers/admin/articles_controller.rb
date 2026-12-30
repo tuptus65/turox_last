@@ -24,6 +24,7 @@ class Admin::ArticlesController < InertiaController
   # GET /articles/new
   def new
     @article = Article.new
+    params[:folder_id] = nil if params[:folder_id] == "uncategorized"
     @article.folder = Folder.find(params[:folder_id]) if params[:folder_id]
     authorize @article
     render inertia: {

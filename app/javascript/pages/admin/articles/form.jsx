@@ -53,7 +53,7 @@ export default function Form({data, setData, errors, processing, submit, folder_
                 name="sandbox"
                 id="sandbox"
                 checked={data.article.sandbox}
-                onChange={(e) => setData('article.sandbox', e.target.value)}
+                onChange={(e) => setData('article.sandbox', e.target.checked)}
             />
             <span className='ms-2'>
               {h('article', 'sandbox')}

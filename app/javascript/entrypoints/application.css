@@ -76,6 +76,13 @@
     }
 }
 
+@utility prose {
+    --tw-prose-body: var(--color-amber-950);
+    --tw-prose-headings: var(--color-amber-950);
+    --tw-prose-bold: var(--color-amber-950);
+    --tw-prose-lead: oklch(26% 0.04 55);
+}
+
 @utility bg-application {
     background:
             url("/assets/backgroundright.jpg") right top repeat-y,
@@ -177,7 +184,7 @@
         background-position: center center;
         background-repeat: no-repeat;
     }
-    #folder-menu ul:after,
+    #folder-menu ul::after,
     #app-layout article aside nav ul::after {
         @apply w-full h-[20px] block mt-2;
         content: '';
