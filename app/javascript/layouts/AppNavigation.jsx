@@ -1,6 +1,7 @@
 import {Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems} from '@headlessui/react'
 import {Bars3Icon, XMarkIcon} from '@heroicons/react/24/outline'
 import {Link, usePage} from "@inertiajs/react";
+import { HomeIcon } from '@heroicons/react/20/solid';
 import {about_path, login_path, logout_path, root_path, admin_root_path, profile_path, folder_path } from "@/routes.js";
 import { useI18n } from "@/utils/useI18n";
 import Avatar from "~/components/Avatar";
@@ -48,13 +49,9 @@ function AppNavigation() {
               </DisclosureButton>
             </div>
             <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
-              <div className="flex shrink-0 items-center bg-white">
+              <div className="flex shrink-0 items-center text-white">
                 <Link href="/">
-                  <img
-                      alt="Turox logo"
-                      src={turoxLogo}
-                      className="h-9 w-auto"
-                  />
+                  <HomeIcon className="w-4 h-4" />
                 </Link>
               </div>
               <div className="hidden sm:ml-6 sm:block">
