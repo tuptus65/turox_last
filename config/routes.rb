@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :contacts, only: [ :new, :create ]
   namespace :turox do
     get "gate", to: "gate#index"
     post "gate", to: "gate#create"

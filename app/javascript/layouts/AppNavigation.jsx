@@ -2,7 +2,7 @@ import {Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuIte
 import {Bars3Icon, XMarkIcon} from '@heroicons/react/24/outline'
 import {Link, usePage} from "@inertiajs/react";
 import { HomeIcon } from '@heroicons/react/20/solid';
-import {about_path, login_path, logout_path, root_path, admin_root_path, profile_path, folder_path } from "@/routes.js";
+import {about_path, login_path, logout_path, root_path, admin_root_path, profile_path, folder_path, new_contact_path } from "@/routes.js";
 import { useI18n } from "@/utils/useI18n";
 import Avatar from "~/components/Avatar";
 
@@ -29,8 +29,8 @@ function AppNavigation() {
   }))
 
   const navigation = [
-    ...folderNavigation,
     {name: t('menu.About'), href: about_path()},
+    {name: "Kontakt", href: new_contact_path()}
   ]
 
   return (

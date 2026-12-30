@@ -41,7 +41,7 @@ export default function FlashToast() {
         onBlur={() => setIsPaused(false)}
         className={`motion-safe:animate-bounce-in flex items-center gap-3 rounded-2xl border px-6 py-3 shadow-2xl ${
           type === 'notice'
-            ? 'border-primary-500 bg-primary-700 text-white'
+            ? 'border-green-500 bg-green-700 text-white'
             : 'border-red-500 bg-red-600 text-white'
         }`}
       >

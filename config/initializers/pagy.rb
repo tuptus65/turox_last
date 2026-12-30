@@ -2,7 +2,8 @@
 
 require "pagy/toolbox/helpers/support/series"
 
-Pagy.options[:data_keys] = [ :count, :page, :previous, :next, :last, :series ]
+# Pagy.options[:data_keys] = [ :count, :page, :previous, :next, :last, :series ]
+Pagy::OPTIONS[:data_keys] = %i[count page previous next last series]
 
 # Pagy initializer file (43.2.2)
 # See https://ddnexus.github.io/pagy/resources/initializer/
