@@ -1,7 +1,7 @@
 import {Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems} from '@headlessui/react'
 import {Bars3Icon, XMarkIcon} from '@heroicons/react/24/outline'
 import {Link, usePage} from "@inertiajs/react";
-import {about_path, login_path, logout_path, root_path, admin_root_path, profile_path, folder_path } from "@/routes.js";
+import {about_path, login_path, logout_path, root_path, admin_root_path, profile_path, turox_folder_path } from "@/routes.js";
 import { useI18n } from "@/utils/useI18n";
 import Avatar from "~/components/Avatar";
 
@@ -24,7 +24,7 @@ function TuroxNavigation() {
 
   const folderNavigation = (menu_folders || []).map(folder => ({
     name: folder.name,
-    href: folder_path(folder.slug),
+    href: turox_folder_path(folder.slug),
   }))
 
   const navigation = [
@@ -66,13 +66,23 @@ function TuroxNavigation() {
                           href={item.href}
                           aria-current={active ? 'page' : undefined}
                           className={classNames(
-                              active ? 'bg-gray-900 text-white' : 'text-white hover:bg-gray-100 hover:text-gray-900',
+                              active ? 'bg-primary-900 text-white' : 'text-primary-700 hover:bg-primary-700 hover:text-gray-100',
                               'rounded-md px-3 py-2 text-sm font-medium',
                           )}
                       >
                         {item.name}
                       </a>
                   )})}
+                  {(current_user && current_user.canViewPanel) && (
+                      <a
+                          href={admin_root_path()}
+                          className='text-primary-700 hover:bg-primary-700 hover:text-gray-100
+                              rounded-md px-3 py-2 text-sm font-medium'
+                      >
+                        {'Panel'}
+                      </a>
+
+                  )}
                 </div>
               </div>
             </div>

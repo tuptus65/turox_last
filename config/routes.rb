@@ -4,6 +4,8 @@ Rails.application.routes.draw do
     get "gate", to: "gate#index"
     post "gate", to: "gate#create"
     root "home#index"
+    resources :folders, only: [ :show ]
+    resources :articles, only: [ :show ]
   end
   # Serve static files from .well-known directory
   get ".well-known/*path", to: ->(env) {
@@ -19,7 +21,7 @@ Rails.application.routes.draw do
 
   resources :images, only: [ :show ]
   resources :articles, only: [ :show ]
-  resources :folders, only: [ :show ]
+  # resources :folders, only: [ :show ]
   get "about" =>"about#index"
   get "registration" => "registration#new"
   post "registration" =>"registration#create"

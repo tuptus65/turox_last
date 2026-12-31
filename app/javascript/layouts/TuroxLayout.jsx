@@ -1,6 +1,7 @@
 import React from 'react';
 import AppFooter from "~/layouts/AppFooter";
 import TuroxNavigation from "@/layouts/TuroxNavigation";
+import FlashToast from '~/components/FlashToast';
 
 function TuroxLayout({ children }) {
   return (
@@ -10,6 +11,7 @@ function TuroxLayout({ children }) {
         {children}
       </main>
       <AppFooter />
+      <FlashToast />
     </div>
   );
 }

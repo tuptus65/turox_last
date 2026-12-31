@@ -20,9 +20,9 @@ class InertiaController < ApplicationController
     folders_scope = if request.path.start_with?("/admin")
                       policy_scope(Folder).roots.order(:name)
     elsif request.path.start_with?("/turox")
-                      []
-    else
                       policy_scope(Folder).roots.where(is_public: true).order(:name)
+    else
+                      []
     end
     {
       locale: I18n.locale,

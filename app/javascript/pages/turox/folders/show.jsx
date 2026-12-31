@@ -1,10 +1,10 @@
 import { Head, Link } from '@inertiajs/react'
-import AppLayout from '~/layouts/AppLayout'
+import TuroxLayout from '~/layouts/TuroxLayout'
 import Folder from './folder'
 
-export default function Show({ folder, flash }) {
+export default function Show({ folder, folders, flash }) {
   return (
-    <AppLayout>
+    <TuroxLayout>
       <Head title={folder.name} />
 
       <div className="mx-auto md:max-w-7xl w-full md:px-8 pt-8">
@@ -14,9 +14,9 @@ export default function Show({ folder, flash }) {
               {flash.notice}
             </p>
           )}
-          <Folder folder={folder} />
+          <Folder folder={folder} folders={folders}/>
         </div>
       </div>
-    </AppLayout>
+    </TuroxLayout>
   )
 }

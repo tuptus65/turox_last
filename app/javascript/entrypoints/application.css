@@ -60,16 +60,16 @@
     --color-primary-950: #2a1a16;}
 
 @layer base {
-    .prose h1, #app-layout h1 {
+    .prose h1, #turox-layout h1, #app-layout h1 {
         @apply font-bold text-4xl border-l-8 border-b-2 border-brand pl-2 mb-4;
     }
-    .prose h2, #app-layout h2 {
+    .prose h2, #turox-layout h2,#app-layout h2 {
         @apply font-bold text-3xl border-l-8 border-b-2 border-brand pl-2 mb-4;
     }
-    .prose h3, #app-layout h3 {
+    .prose h3, #turox-layout h3, #app-layout h3 {
         @apply font-bold text-2xl border-l-8 border-b-2 border-brand pl-2 mb-4;
     }
-    .prose h4, #app-layout h4 {
+    .prose h4, #turox-layout h4, #app-layout h4 {
         @apply font-bold text-xl border-l-8 border-b-2 border-brand pl-2 mb-4;
     }
     .prose h2,
@@ -115,7 +115,7 @@
         }
     }
 
-    #app-layout article {
+    #turox-layout article, #app-layout article {
         /*background-color: #F5E4CA;*/
         /* Używamy stałych szerokości dla bocznych krawędzi papieru (np. 40px) */
         background-image: url("/assets/oldpaper-997-c-l.png"),
@@ -131,7 +131,7 @@
         position: relative;
     }
 
-    #app-layout article::before {
+    #turox-layout article::before, #app-layout article::before {
         content: "";
         position: absolute;
         top: -170px;
@@ -147,7 +147,7 @@
         z-index: 10;
     }
 
-    #app-layout article::after {
+    #turox-layout article::after, #app-layout article::after {
         content: "";
         position: absolute;
         bottom: -135px;
@@ -165,17 +165,17 @@
     }
 
     @media (max-width: 768px) {
-        #app-layout article {
+        #turox-layout article, #app-layout article {
             background-size: 26px auto, 26px auto, calc(100% - 50px) auto;
             padding: 0 35px;
             margin: 100px auto;
         }
-        #app-layout article::before {
+        #turox-layout article::before, #app-layout article::before {
             height: 100px;
             background-size: 26px 100%, 26px 100%, calc(100% - 50px) 100%;
             top: -99px;
         }
-        #app-layout article::after {
+        #turox-layout article::after, #app-layout article::after {
             height: 80px;
             background-size: 26px 100%, 26px 100%, calc(100% - 50px) 100%;
             bottom: -79px;
@@ -189,7 +189,7 @@
         @apply shadow shadow-md shadow-gray-400;
     }
 
-    #folder-menu ul::before,
+    #folder-menu ul:first-child:before,
     #app-layout article aside nav ul::before {
         @apply w-full h-[20px] block -scale-y-100 mb-2;
         content: '';
@@ -197,7 +197,7 @@
         background-position: center center;
         background-repeat: no-repeat;
     }
-    #folder-menu ul::after,
+    #folder-menu ul:last-child::after,
     #app-layout article aside nav ul::after {
         @apply w-full h-[20px] block mt-2;
         content: '';

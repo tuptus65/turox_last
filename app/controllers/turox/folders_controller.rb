@@ -1,11 +1,12 @@
-class FoldersController < InertiaController
+class Turox::FoldersController < Turox::TuroxController
   before_action :set_folder, only: %i[ show ]
 
   # GET /folders/1
   def show
     skip_authorization
     render inertia: {
-      folder: serialize_folder(@folder)
+      folder: serialize_folder(@folder),
+      folders: @folder.children.map { |f| serialize_folder(f) }
     }
   end
 
@@ -19,7 +20,7 @@ class FoldersController < InertiaController
       article = folder.articles.first
       articles = folder.articles
       folder.as_json(only: [
-        :id, :name
+        :id, :name, :slug
       ]).merge(
         'article': article ? article.as_json(only: [
           :id, :title, :content, :sandbox
